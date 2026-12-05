@@ -11,7 +11,7 @@ func main() {
 
 	content := "Hello world!!!"
 
-	file, err := os.Create("./hello.txt")
+	file, err := os.Create("./hello.txt") // give full file path
 
 	if err != nil {
 		panic(err)
@@ -27,7 +27,8 @@ func main() {
 
 	defer file.Close()
 
-	readFile("./hello.txt")
+	readFile("./hello.txt") // give full file path
+
 }
 
 func readFile(fileName string) {
