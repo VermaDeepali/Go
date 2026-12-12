@@ -4,13 +4,15 @@ import (
 	"fmt"
 	"io/ioutil"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
 func main() {
 	fmt.Println("Welcome to the web request verbs")
 	// PerformGetRequest()
-	PerformPostJsonRequest()
+	// PerformPostJsonRequest()
+	PerformPostFormJsonRequest()
 }
 
 func PerformGetRequest() {
@@ -72,4 +74,33 @@ func PerformPostJsonRequest() {
 	{"message":"User created successfully","data":{"courseName":"Let's go with golang","price":0,"platform":"learnCodeOnline.in"}}
 	*/
 
+}
+
+func PerformPostFormJsonRequest() {
+
+	const myurl = "http://localhost:3000/usersForm"
+
+	// formdata
+
+	data := url.Values{}
+	data.Add("firstname", "deepali")
+	data.Add("lastname", "verma")
+	data.Add("email", "deepali@go.com")
+
+	response, err := http.PostForm(myurl, data)
+
+	if err != nil {
+		panic(err)
+	}
+
+	defer response.Body.Close()
+
+	content, _ := ioutil.ReadAll(response.Body)
+	fmt.Println(string(content))
+
+	/*
+			output:
+			Welcome to the web request verbs
+		{"message":"User Forms created successfully","data":{"email":"deepali@go.com","firstname":"deepali","lastname":"verma"}}
+	*/
 }
